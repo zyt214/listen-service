@@ -1,5 +1,6 @@
 const express = require('express')
 const { testConnection, query } = require('./config/database')
+const authRoutes = require('./routes/auth')
 const textbookRoutes = require('./routes/textbooks')
 const ocrRoutes = require('./routes/ocr')
 const app = express()
@@ -7,6 +8,20 @@ const port = 3000
 
 // 中间件
 app.use(express.json())
+app.use((req, _res, next) => {
+    const cookieHeader = req.headers.cookie || ''
+    req.cookies = cookieHeader.split(';').reduce((cookies, item) => {
+        const [rawKey, ...rawValue] = item.trim().split('=')
+        if (!rawKey) {
+            return cookies
+        }
+
+        cookies[rawKey] = decodeURIComponent(rawValue.join('=') || '')
+        return cookies
+    }, {})
+
+    next()
+})
 
 // 根路由
 app.get('/', (req, res) => {
@@ -56,6 +71,9 @@ app.get('/api/time', async (req, res) => {
         })
     }
 })
+
+// auth 相关路由
+app.use('/api/auth', authRoutes)
 
 // textbook 相关路由
 app.use('/api/textbooks', textbookRoutes)

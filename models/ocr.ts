@@ -86,8 +86,8 @@ class OcrResult {
             return {
                 results,
                 pagination: {
-                    page: parseInt(page),
-                    pageSize: parseInt(pageSize),
+                    page: parseInt(String(page), 10),
+                    pageSize: parseInt(String(pageSize), 10),
                     total: countResult[0].total,
                     totalPages: Math.ceil(countResult[0].total / pageSize)
                 }
@@ -276,8 +276,8 @@ class OcrResult {
             return {
                 words,
                 pagination: {
-                    page: parseInt(page),
-                    pageSize: parseInt(pageSize),
+                    page: parseInt(String(page), 10),
+                    pageSize: parseInt(String(pageSize), 10),
                     total: countResult[0].total,
                     totalPages: Math.ceil(countResult[0].total / pageSize)
                 }
