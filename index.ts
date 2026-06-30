@@ -1,13 +1,16 @@
 const express = require('express')
 const { testConnection, query } = require('./config/database')
 const authRoutes = require('./routes/auth')
+const studyRoutes = require('./routes/study')
 const textbookRoutes = require('./routes/textbooks')
 const ocrRoutes = require('./routes/ocr')
+const integrationRoutes = require('./routes/integrations')
+const { config } = require('./config/env')
 const app = express()
-const port = 3000
+const port = config.port
 
 // 中间件
-app.use(express.json())
+app.use(express.json({ limit: '10mb' }))
 app.use((req, _res, next) => {
     const cookieHeader = req.headers.cookie || ''
     req.cookies = cookieHeader.split(';').reduce((cookies, item) => {
@@ -26,8 +29,12 @@ app.use((req, _res, next) => {
 // 根路由
 app.get('/', (req, res) => {
     res.json({
+        success: true,
         message: '欢迎使用 yylisten-service API',
-        database: 'MySQL 连接服务已配置'
+        data: {
+            service: 'yylisten-service',
+            version: '1.0.0'
+        }
     })
 })
 
@@ -38,19 +45,29 @@ app.get('/api/db-test', async (req, res) => {
         if (isConnected) {
             res.json({
                 success: true,
-                message: '数据库连接正常'
+                message: '数据库连接正常',
+                data: {
+                    database: config.database.database
+                }
             })
         } else {
             res.status(500).json({
                 success: false,
-                message: '数据库连接失败'
+                message: '数据库连接失败',
+                error: {
+                    code: 500,
+                    message: '数据库连接失败'
+                }
             })
         }
     } catch (error) {
         res.status(500).json({
             success: false,
             message: '数据库连接错误',
-            error: error.message
+            error: {
+                code: 500,
+                message: error.message
+            }
         })
     }
 })
@@ -61,13 +78,18 @@ app.get('/api/time', async (req, res) => {
         const result = await query('SELECT NOW() as current_time')
         res.json({
             success: true,
-            current_time: result[0].current_time
+            data: {
+                currentTime: result[0].current_time
+            }
         })
     } catch (error) {
         res.status(500).json({
             success: false,
             message: '查询失败',
-            error: error.message
+            error: {
+                code: 500,
+                message: error.message
+            }
         })
     }
 })
@@ -75,11 +97,40 @@ app.get('/api/time', async (req, res) => {
 // auth 相关路由
 app.use('/api/auth', authRoutes)
 
+// 学习记录相关路由
+app.use('/api/study', studyRoutes)
+
 // textbook 相关路由
 app.use('/api/textbooks', textbookRoutes)
 
 // OCR 相关路由
 app.use('/api/ocr', ocrRoutes)
+
+// 第三方能力代理路由
+app.use('/api/integrations', integrationRoutes)
+
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: '接口不存在',
+        error: {
+            code: 404,
+            message: `${req.method} ${req.originalUrl} 未定义`
+        }
+    })
+})
+
+app.use((error: Error & { statusCode?: number }, _req: any, res: any, _next: any) => {
+    const statusCode = error.statusCode || 500
+    res.status(statusCode).json({
+        success: false,
+        message: statusCode >= 500 ? '服务器内部错误' : error.message,
+        error: {
+            code: statusCode,
+            message: error.message
+        }
+    })
+})
 
 // 启动服务器
 app.listen(port, async () => {

@@ -28,11 +28,16 @@ function conflict(message: string) {
     return new HttpError(409, message)
 }
 
+function serviceUnavailable(message: string) {
+    return new HttpError(503, message)
+}
+
 module.exports = {
     HttpError,
     badRequest,
     notFound,
     unauthorized,
     forbidden,
-    conflict
+    conflict,
+    serviceUnavailable
 }

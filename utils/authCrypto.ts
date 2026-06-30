@@ -1,7 +1,8 @@
 const crypto = require('crypto')
+const { config } = require('../config/env')
 
-const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET || 'yylisten-dev-access-secret'
-const ACCESS_TOKEN_EXPIRES_IN = 15 * 60
+const ACCESS_TOKEN_SECRET = config.auth.accessTokenSecret
+const ACCESS_TOKEN_EXPIRES_IN = config.auth.accessTokenExpiresIn
 
 function base64UrlEncode(input: Buffer | string) {
     return Buffer.from(input).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '')

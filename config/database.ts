@@ -1,13 +1,8 @@
 const mysql = require('mysql2/promise')
+const { config } = require('./env')
 
 // 数据库配置
-const dbConfig = {
-    host: '0.0.0.0',
-    port: 3306,
-    user: 'root',
-    password: '123456',
-    database: 'yylistern' // 您可以根据需要修改数据库名称
-}
+const dbConfig = config.database
 
 // 创建连接池
 const pool = mysql.createPool(dbConfig)

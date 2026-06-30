@@ -1,22 +1,20 @@
 const textbookService = require('../services/textbookService')
-const { sendError } = require('./controllerUtils')
+const { sendError, sendSuccess } = require('./controllerUtils')
 
 async function listTextbooks(req, res) {
     try {
         const result = await textbookService.listTextbooks(req.query)
 
         if (result.type === 'page') {
-            return res.json({
-                success: true,
+            return sendSuccess(res, {
                 data: result.result.textbooks,
-                pagination: result.result.pagination
+                meta: { pagination: result.result.pagination }
             })
         }
 
-        res.json({
-            success: true,
+        sendSuccess(res, {
             data: result.data,
-            count: result.count
+            meta: { count: result.count }
         })
     } catch (error) {
         console.error('获取 textbook 列表失败:', error)
@@ -27,8 +25,7 @@ async function listTextbooks(req, res) {
 async function getTextbook(req, res) {
     try {
         const textbook = await textbookService.getTextbook(req.params.id)
-        res.json({
-            success: true,
+        sendSuccess(res, {
             data: textbook
         })
     } catch (error) {
@@ -40,8 +37,7 @@ async function getTextbook(req, res) {
 async function getTextbooksByPublisher(req, res) {
     try {
         const textbooksByPublisher = await textbookService.getTextbooksByPublisher()
-        res.json({
-            success: true,
+        sendSuccess(res, {
             data: textbooksByPublisher
         })
     } catch (error) {
@@ -53,11 +49,12 @@ async function getTextbooksByPublisher(req, res) {
 async function listWords(req, res) {
     try {
         const result = await textbookService.listWords(req.params.id, req.query)
-        res.json({
-            success: true,
+        sendSuccess(res, {
             data: result.words,
-            count: result.count,
-            filter: result.filter
+            meta: {
+                count: result.count,
+                filter: result.filter
+            }
         })
     } catch (error) {
         console.error('获取教材单词列表失败:', error)
@@ -68,11 +65,12 @@ async function listWords(req, res) {
 async function listUnits(req, res) {
     try {
         const result = await textbookService.listUnits(req.params.id)
-        res.json({
-            success: true,
+        sendSuccess(res, {
             data: result.units,
-            totalUnits: result.totalUnits,
-            totalWords: result.totalWords
+            meta: {
+                totalUnits: result.totalUnits,
+                totalWords: result.totalWords
+            }
         })
     } catch (error) {
         console.error('获取教材单元列表失败:', error)
@@ -83,10 +81,9 @@ async function listUnits(req, res) {
 async function searchWords(req, res) {
     try {
         const result = await textbookService.searchWords(req.params.id, req.query)
-        res.json({
-            success: true,
+        sendSuccess(res, {
             data: result.words,
-            count: result.count
+            meta: { count: result.count }
         })
     } catch (error) {
         console.error('搜索教材单词失败:', error)
@@ -97,8 +94,7 @@ async function searchWords(req, res) {
 async function batchUpdateWordAudio(req, res) {
     try {
         const result = await textbookService.batchUpdateWordAudio(req.body)
-        res.json({
-            success: true,
+        sendSuccess(res, {
             message: `批量更新单词音频成功，共处理 ${result.totalCount} 个单词，成功 ${result.updatedCount} 个，失败 ${result.failedCount} 个`,
             data: result
         })
@@ -111,8 +107,7 @@ async function batchUpdateWordAudio(req, res) {
 async function updateWordAudio(req, res) {
     try {
         const result = await textbookService.updateWordAudio(req.params.id, req.body)
-        res.json({
-            success: true,
+        sendSuccess(res, {
             message: '单词音频更新成功',
             data: result
         })
@@ -125,10 +120,9 @@ async function updateWordAudio(req, res) {
 async function getWordsByIds(req, res) {
     try {
         const result = await textbookService.getWordsByIds(req.body)
-        res.json({
-            success: true,
+        sendSuccess(res, {
             data: result.words,
-            count: result.count
+            meta: { count: result.count }
         })
     } catch (error) {
         console.error('批量获取单词信息失败:', error)
