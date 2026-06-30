@@ -10,10 +10,42 @@ function requireWords(words: unknown, message: string) {
     return words
 }
 
+function requireSourceType(value: unknown) {
+    const sourceType = requireNonEmptyString(value, '词库来源类型不能为空')
+    if (!['material', 'textbook'].includes(sourceType)) {
+        throw badRequest('词库来源类型不正确')
+    }
+
+    return sourceType
+}
+
 async function createDictationRecord(userId: number | string, payload: any) {
     requirePresent(userId, '用户信息不能为空')
     requireWords(payload.words, '听写单词不能为空')
     return Study.createDictationRecord(userId, payload)
+}
+
+async function upsertVocabularySource(userId: number | string, payload: any) {
+    requirePresent(userId, '用户信息不能为空')
+    requireSourceType(payload.sourceType || payload.source_type)
+    requireNonEmptyString(payload.sourceId || payload.source_id, '词库来源ID不能为空')
+    requireWords(payload.words, '词库单词不能为空')
+    return Study.upsertVocabularySource(userId, payload)
+}
+
+async function getVocabularyProgress(userId: number | string, query: any) {
+    requirePresent(userId, '用户信息不能为空')
+    const sourceType = requireSourceType(query.sourceType || query.source_type)
+    const sourceId = requireNonEmptyString(query.sourceId || query.source_id, '词库来源ID不能为空')
+    return Study.getVocabularyProgress(userId, sourceType, sourceId)
+}
+
+async function updateVocabularyWordsProgress(userId: number | string, payload: any) {
+    requirePresent(userId, '用户信息不能为空')
+    requireSourceType(payload.sourceType || payload.source_type)
+    requireNonEmptyString(payload.sourceId || payload.source_id, '词库来源ID不能为空')
+    requireWords(payload.words, '学习进度单词不能为空')
+    return Study.updateVocabularyWordsProgress(userId, payload)
 }
 
 async function listDictationRecords(userId: number | string, query: any) {
@@ -111,6 +143,9 @@ async function checkExamName(userId: number | string, query: any) {
 }
 
 module.exports = {
+    upsertVocabularySource,
+    getVocabularyProgress,
+    updateVocabularyWordsProgress,
     createDictationRecord,
     listDictationRecords,
     getDictationRecord,

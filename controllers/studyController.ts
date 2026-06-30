@@ -5,6 +5,41 @@ function getUserId(req: any) {
     return req.auth?.userId
 }
 
+async function upsertVocabularySource(req: any, res: any) {
+    try {
+        const result = await studyService.upsertVocabularySource(getUserId(req), req.body)
+        sendSuccess(res, {
+            message: '背单词词库同步成功',
+            data: result
+        }, 201)
+    } catch (error) {
+        sendError(res, error, '同步背单词词库失败')
+    }
+}
+
+async function getVocabularyProgress(req: any, res: any) {
+    try {
+        const result = await studyService.getVocabularyProgress(getUserId(req), req.query)
+        sendSuccess(res, {
+            data: result
+        })
+    } catch (error) {
+        sendError(res, error, '获取背单词进度失败')
+    }
+}
+
+async function updateVocabularyWordsProgress(req: any, res: any) {
+    try {
+        const result = await studyService.updateVocabularyWordsProgress(getUserId(req), req.body)
+        sendSuccess(res, {
+            message: '背单词进度更新成功',
+            data: result
+        })
+    } catch (error) {
+        sendError(res, error, '更新背单词进度失败')
+    }
+}
+
 async function createDictationRecord(req: any, res: any) {
     try {
         const record = await studyService.createDictationRecord(getUserId(req), req.body)
@@ -166,6 +201,9 @@ async function checkExamName(req: any, res: any) {
 }
 
 module.exports = {
+    upsertVocabularySource,
+    getVocabularyProgress,
+    updateVocabularyWordsProgress,
     createDictationRecord,
     listDictationRecords,
     getDictationRecord,

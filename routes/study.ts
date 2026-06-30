@@ -6,6 +6,10 @@ const router = express.Router()
 
 router.use(authRequired)
 
+router.post('/vocabulary/sources', studyController.upsertVocabularySource)
+router.get('/vocabulary/progress', studyController.getVocabularyProgress)
+router.post('/vocabulary/words/progress', studyController.updateVocabularyWordsProgress)
+
 router.post('/dictation-records', studyController.createDictationRecord)
 router.get('/dictation-records', studyController.listDictationRecords)
 router.delete('/dictation-records', studyController.clearDictationRecords)

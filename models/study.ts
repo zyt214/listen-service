@@ -33,6 +33,49 @@ function normalizeExamWord(word: any) {
     }
 }
 
+function normalizeVocabularyWord(word: any) {
+    const rawWord = String(word.word || word.english || '').trim()
+    return {
+        word: rawWord,
+        wordKey: rawWord.toLowerCase(),
+        meaning: word.meaning || word.chinese || '',
+        phonetic: word.phonetic || '',
+        status: ['new', 'learning', 'reviewing', 'mastered'].includes(word.status) ? word.status : 'new',
+        isCorrect: word.isCorrect ?? word.is_correct
+    }
+}
+
+function clampScore(value: number) {
+    return Math.max(0, Math.min(100, value))
+}
+
+function addMinutes(date: Date, minutes: number) {
+    return new Date(date.getTime() + minutes * 60 * 1000)
+}
+
+function addDays(date: Date, days: number) {
+    return new Date(date.getTime() + days * 24 * 60 * 60 * 1000)
+}
+
+function getNextIntervalDays(currentInterval: number, isCorrect: boolean) {
+    const intervals = [0, 1, 3, 7, 15, 30]
+    const currentIndex = Math.max(0, intervals.indexOf(Number(currentInterval || 0)))
+    if (isCorrect) {
+        return intervals[Math.min(currentIndex + 1, intervals.length - 1)]
+    }
+    return intervals[Math.max(currentIndex - 1, 0)]
+}
+
+function getVocabularyStatus(score: number, correctCount: number, wrongCount: number, streakCorrect: number) {
+    if (score >= 85 && correctCount >= 3 && wrongCount <= 1 && streakCorrect >= 3) {
+        return 'mastered'
+    }
+    if (score >= 60) {
+        return 'reviewing'
+    }
+    return 'learning'
+}
+
 function toDateString(value: any) {
     if (!value) return ''
     return new Date(value).toISOString().split('T')[0]
@@ -52,6 +95,281 @@ function getPaginationSql(page: number, pageSize: number) {
 }
 
 class Study {
+    static async upsertVocabularySource(userId: number | string, payload: any) {
+        const words = Array.isArray(payload.words)
+            ? payload.words.map(normalizeVocabularyWord).filter((word) => word.word)
+            : []
+        const sourceType = payload.sourceType || payload.source_type
+        const sourceId = payload.sourceId || payload.source_id
+
+        await query(
+            `
+                INSERT INTO study_vocabulary_sources
+                    (user_id, source_type, source_id, source_title, textbook_id, unit_name, total_words)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                    source_title = VALUES(source_title),
+                    textbook_id = VALUES(textbook_id),
+                    unit_name = VALUES(unit_name),
+                    total_words = VALUES(total_words),
+                    update_time = CURRENT_TIMESTAMP
+            `,
+            [
+                userId,
+                sourceType,
+                sourceId,
+                payload.sourceTitle || payload.source_title || '',
+                payload.textbookId || payload.textbook_id || null,
+                payload.unitName || payload.unit_name || null,
+                words.length
+            ]
+        )
+
+        if (words.length > 0) {
+            const placeholders = words.map(() => '(?, ?, ?, ?, ?, ?, ?, ?)').join(',')
+            const values = words.flatMap((word) => [
+                userId,
+                sourceType,
+                sourceId,
+                word.wordKey,
+                word.word,
+                word.meaning,
+                word.phonetic,
+                word.status
+            ])
+
+            await query(
+                `
+                    INSERT INTO study_vocabulary_words
+                        (user_id, source_type, source_id, word_key, word, meaning, phonetic, status)
+                    VALUES ${placeholders}
+                    ON DUPLICATE KEY UPDATE
+                        word = VALUES(word),
+                        meaning = VALUES(meaning),
+                        phonetic = VALUES(phonetic),
+                        update_time = CURRENT_TIMESTAMP
+                `,
+                values
+            )
+        }
+
+        await this.refreshVocabularySourceStats(userId, sourceType, sourceId)
+        return this.getVocabularyProgress(userId, sourceType, sourceId)
+    }
+
+    static async getVocabularyProgress(userId: number | string, sourceType: string, sourceId: string) {
+        const sources = await query(
+            `
+                SELECT
+                    id,
+                    source_type as sourceType,
+                    source_id as sourceId,
+                    source_title as sourceTitle,
+                    textbook_id as textbookId,
+                    unit_name as unitName,
+                    total_words as totalWords,
+                    learned_words as learnedWords,
+                    mastered_words as masteredWords,
+                    last_studied_at as lastStudiedAt,
+                    create_time as createTime,
+                    update_time as updateTime
+                FROM study_vocabulary_sources
+                WHERE user_id = ? AND source_type = ? AND source_id = ?
+                LIMIT 1
+            `,
+            [userId, sourceType, sourceId]
+        )
+
+        const words = await query(
+            `
+                SELECT
+                    id,
+                    word_key as wordKey,
+                    word,
+                    meaning,
+                    phonetic,
+                    status,
+                    mastery_score as masteryScore,
+                    streak_correct as streakCorrect,
+                    study_count as studyCount,
+                    correct_count as correctCount,
+                    wrong_count as wrongCount,
+                    last_result as lastResult,
+                    last_studied_at as lastStudiedAt,
+                    last_answered_at as lastAnsweredAt,
+                    next_review_at as nextReviewAt,
+                    review_interval_days as reviewIntervalDays,
+                    difficult
+                FROM study_vocabulary_words
+                WHERE user_id = ? AND source_type = ? AND source_id = ?
+                ORDER BY id ASC
+            `,
+            [userId, sourceType, sourceId]
+        )
+
+        const source = sources[0] || {
+            sourceType,
+            sourceId,
+            sourceTitle: '',
+            textbookId: null,
+            unitName: null,
+            totalWords: words.length,
+            learnedWords: words.filter((word) => ['reviewing', 'mastered'].includes(word.status)).length,
+            masteredWords: words.filter((word) => word.status === 'mastered').length,
+            lastStudiedAt: null
+        }
+        const totalWords = Number(source.totalWords || words.length)
+        const learnedWords = Number(source.learnedWords || words.filter((word) => ['reviewing', 'mastered'].includes(word.status)).length)
+        const masteredWords = Number(source.masteredWords || words.filter((word) => word.status === 'mastered').length)
+
+        return {
+            source: {
+                ...source,
+                totalWords,
+                learnedWords,
+                masteredWords,
+                progress: totalWords > 0 ? Math.round((masteredWords / totalWords) * 100) : 0
+            },
+            words
+        }
+    }
+
+    static async updateVocabularyWordsProgress(userId: number | string, payload: any) {
+        const sourceType = payload.sourceType || payload.source_type
+        const sourceId = payload.sourceId || payload.source_id
+        const words = Array.isArray(payload.words)
+            ? payload.words.map(normalizeVocabularyWord).filter((word) => word.word)
+            : []
+
+        for (const word of words) {
+            const hasResult = word.isCorrect !== undefined && word.isCorrect !== null
+            const isCorrect = Boolean(word.isCorrect)
+            const existingRows = await query(
+                `
+                    SELECT
+                        mastery_score as masteryScore,
+                        streak_correct as streakCorrect,
+                        correct_count as correctCount,
+                        wrong_count as wrongCount,
+                        review_interval_days as reviewIntervalDays
+                    FROM study_vocabulary_words
+                    WHERE user_id = ? AND source_type = ? AND source_id = ? AND word_key = ?
+                    LIMIT 1
+                `,
+                [userId, sourceType, sourceId, word.wordKey]
+            )
+            const existing = existingRows[0] || {}
+            const currentScore = Number(existing.masteryScore || 0)
+            const currentStreak = Number(existing.streakCorrect || 0)
+            const currentCorrectCount = Number(existing.correctCount || 0)
+            const currentWrongCount = Number(existing.wrongCount || 0)
+            const currentInterval = Number(existing.reviewIntervalDays || 0)
+            const nextCorrectCount = currentCorrectCount + (hasResult && isCorrect ? 1 : 0)
+            const nextWrongCount = currentWrongCount + (hasResult && !isCorrect ? 1 : 0)
+            const nextStreak = hasResult ? (isCorrect ? currentStreak + 1 : 0) : currentStreak
+            const nextScore = hasResult
+                ? clampScore(currentScore + (isCorrect ? 20 + (nextStreak >= 2 ? 10 : 0) : -15))
+                : clampScore(Math.max(currentScore, 20))
+            const nextInterval = hasResult ? getNextIntervalDays(currentInterval, isCorrect) : 0
+            const nextStatus = hasResult
+                ? getVocabularyStatus(nextScore, nextCorrectCount, nextWrongCount, nextStreak)
+                : 'learning'
+            const now = new Date()
+            const nextReviewAt = hasResult
+                ? nextInterval === 0
+                    ? addMinutes(now, isCorrect ? 10 : 5)
+                    : addDays(now, nextInterval)
+                : addMinutes(now, 10)
+            const difficult = hasResult && !isCorrect ? 1 : Number(nextWrongCount >= 2 && nextScore < 60 ? 1 : 0)
+
+            await query(
+                `
+                    INSERT INTO study_vocabulary_words
+                        (user_id, source_type, source_id, word_key, word, meaning, phonetic, status, mastery_score, streak_correct, study_count, correct_count, wrong_count, last_result, last_studied_at, last_answered_at, next_review_at, review_interval_days, difficult)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, CURRENT_TIMESTAMP, ?, ?, ?, ?)
+                    ON DUPLICATE KEY UPDATE
+                        word = VALUES(word),
+                        meaning = VALUES(meaning),
+                        phonetic = VALUES(phonetic),
+                        status = VALUES(status),
+                        mastery_score = VALUES(mastery_score),
+                        streak_correct = VALUES(streak_correct),
+                        study_count = study_count + 1,
+                        correct_count = correct_count + ?,
+                        wrong_count = wrong_count + ?,
+                        last_result = VALUES(last_result),
+                        last_studied_at = CURRENT_TIMESTAMP,
+                        last_answered_at = VALUES(last_answered_at),
+                        next_review_at = VALUES(next_review_at),
+                        review_interval_days = VALUES(review_interval_days),
+                        difficult = VALUES(difficult),
+                        update_time = CURRENT_TIMESTAMP
+                `,
+                [
+                    userId,
+                    sourceType,
+                    sourceId,
+                    word.wordKey,
+                    word.word,
+                    word.meaning,
+                    word.phonetic,
+                    nextStatus,
+                    nextScore,
+                    nextStreak,
+                    hasResult && isCorrect ? 1 : 0,
+                    hasResult && !isCorrect ? 1 : 0,
+                    hasResult ? (isCorrect ? 1 : 0) : null,
+                    hasResult ? now : null,
+                    nextReviewAt,
+                    nextInterval,
+                    difficult,
+                    hasResult && isCorrect ? 1 : 0,
+                    hasResult && !isCorrect ? 1 : 0
+                ]
+            )
+        }
+
+        await this.refreshVocabularySourceStats(userId, sourceType, sourceId)
+        return this.getVocabularyProgress(userId, sourceType, sourceId)
+    }
+
+    static async refreshVocabularySourceStats(userId: number | string, sourceType: string, sourceId: string) {
+        const rows = await query(
+            `
+                SELECT
+                    COUNT(*) as totalWords,
+                    SUM(CASE WHEN status IN ('reviewing', 'mastered') THEN 1 ELSE 0 END) as learnedWords,
+                    SUM(CASE WHEN status = 'mastered' THEN 1 ELSE 0 END) as masteredWords,
+                    MAX(last_studied_at) as lastStudiedAt
+                FROM study_vocabulary_words
+                WHERE user_id = ? AND source_type = ? AND source_id = ?
+            `,
+            [userId, sourceType, sourceId]
+        )
+        const stats = rows[0] || {}
+
+        await query(
+            `
+                UPDATE study_vocabulary_sources
+                SET
+                    total_words = ?,
+                    learned_words = ?,
+                    mastered_words = ?,
+                    last_studied_at = ?
+                WHERE user_id = ? AND source_type = ? AND source_id = ?
+            `,
+            [
+                Number(stats.totalWords || 0),
+                Number(stats.learnedWords || 0),
+                Number(stats.masteredWords || 0),
+                stats.lastStudiedAt || null,
+                userId,
+                sourceType,
+                sourceId
+            ]
+        )
+    }
+
     static async createDictationRecord(userId: number | string, payload: any) {
         const words = Array.isArray(payload.words) ? payload.words.map(normalizeWord) : []
         const wordCount = Number(payload.wordCount ?? words.length)
