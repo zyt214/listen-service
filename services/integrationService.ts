@@ -31,7 +31,7 @@ async function recognizeImage(payload: any) {
     formData.append('apikey', config.integrations.ocrSpaceApiKey)
     formData.append('language', validateOcrLanguage(payload.language))
     formData.append('base64Image', normalizeBase64Image(payload.base64Image))
-    formData.append('isOverlayRequired', String(Boolean(payload.isOverlayRequired)))
+    formData.append('isOverlayRequired', payload.isOverlayRequired === false ? 'false' : 'true')
     formData.append('scale', payload.scale === false ? 'false' : 'true')
     formData.append('OCREngine', String(payload.ocrEngine || 2))
 
@@ -45,16 +45,23 @@ async function recognizeImage(payload: any) {
         throw serviceUnavailable('OCR 服务请求失败')
     }
 
-    if (result.IsErroredOnProcessing || (result.OCRExitCode && result.OCRExitCode !== 1)) {
+    const parsedText =
+        result.ParsedResults?.map((item: any) => item.ParsedText)
+            .filter(Boolean)
+            .join('\n') || ''
+    const overlayLines = result.ParsedResults?.flatMap((item: any) => item.TextOverlay?.Lines?.map((line: any) => line.LineText).filter(Boolean) || []) || []
+    const textLines = parsedText
+        .split(/\r?\n/)
+        .map((line: string) => line.trim())
+        .filter(Boolean)
+
+    if ((result.IsErroredOnProcessing || (result.OCRExitCode && result.OCRExitCode !== 1)) && !parsedText) {
         const message = Array.isArray(result.ErrorMessage) ? result.ErrorMessage.join('；') : result.ErrorMessage
         throw serviceUnavailable(message || 'OCR 识别失败')
     }
 
-    const lines = result.ParsedResults?.[0]?.TextOverlay?.Lines?.map((item: any) => item.LineText).filter(Boolean) || []
-    const text =
-        result.ParsedResults?.map((item: any) => item.ParsedText)
-            .filter(Boolean)
-            .join('\n') || lines.join('\n')
+    const lines = overlayLines.length > 0 ? overlayLines : textLines
+    const text = parsedText || lines.join('\n')
 
     return {
         text,

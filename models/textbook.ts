@@ -289,9 +289,6 @@ class Textbook {
 
             // 验证数据格式
             for (const wordData of wordsData) {
-                if (!wordData.id) {
-                    throw new Error('单词ID不能为空')
-                }
                 if (!wordData.word) {
                     throw new Error('单词不能为空')
                 }
@@ -304,7 +301,9 @@ class Textbook {
                 await connection.beginTransaction()
 
                 const updatePromises = wordsData.map(async (wordData) => {
-                    const sql = `
+                    const hasId = Boolean(wordData.id)
+                    const sql = hasId
+                        ? `
                         UPDATE word 
                         SET 
                             audio_zh = ?,
@@ -312,11 +311,23 @@ class Textbook {
                             update_time = CURRENT_TIMESTAMP
                         WHERE id = ? AND word = ?
                     `
+                        : `
+                        UPDATE word 
+                        SET 
+                            audio_zh = ?,
+                            audio_en = ?,
+                            update_time = CURRENT_TIMESTAMP
+                        WHERE word = ?
+                    `
 
-                    const result = await connection.execute(sql, [wordData.audio_zh || null, wordData.audio_en || null, wordData.id, wordData.word])
+                    const params = hasId
+                        ? [wordData.audio_zh || null, wordData.audio_en || null, wordData.id, wordData.word]
+                        : [wordData.audio_zh || null, wordData.audio_en || null, wordData.word]
+
+                    const result = await connection.execute(sql, params)
 
                     return {
-                        id: wordData.id,
+                        id: wordData.id || null,
                         word: wordData.word,
                         affectedRows: result[0].affectedRows,
                         success: result[0].affectedRows > 0
