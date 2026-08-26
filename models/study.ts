@@ -1,4 +1,9 @@
 const { query } = require('../config/database')
+const {
+    ALGORITHM_VERSION,
+    calculateReviewUpdate,
+    getReviewRecommendation
+} = require('../services/vocabularyReviewStrategy')
 
 function normalizeWord(word: any) {
     return {
@@ -43,37 +48,6 @@ function normalizeVocabularyWord(word: any) {
         status: ['new', 'learning', 'reviewing', 'mastered'].includes(word.status) ? word.status : 'new',
         isCorrect: word.isCorrect ?? word.is_correct
     }
-}
-
-function clampScore(value: number) {
-    return Math.max(0, Math.min(100, value))
-}
-
-function addMinutes(date: Date, minutes: number) {
-    return new Date(date.getTime() + minutes * 60 * 1000)
-}
-
-function addDays(date: Date, days: number) {
-    return new Date(date.getTime() + days * 24 * 60 * 60 * 1000)
-}
-
-function getNextIntervalDays(currentInterval: number, isCorrect: boolean) {
-    const intervals = [0, 1, 3, 7, 15, 30]
-    const currentIndex = Math.max(0, intervals.indexOf(Number(currentInterval || 0)))
-    if (isCorrect) {
-        return intervals[Math.min(currentIndex + 1, intervals.length - 1)]
-    }
-    return intervals[Math.max(currentIndex - 1, 0)]
-}
-
-function getVocabularyStatus(score: number, correctCount: number, wrongCount: number, streakCorrect: number) {
-    if (score >= 85 && correctCount >= 3 && wrongCount <= 1 && streakCorrect >= 3) {
-        return 'mastered'
-    }
-    if (score >= 60) {
-        return 'reviewing'
-    }
-    return 'learning'
 }
 
 function toDateString(value: any) {
@@ -222,6 +196,17 @@ class Study {
         const learnedWords = Number(source.learnedWords || words.filter((word) => ['reviewing', 'mastered'].includes(word.status)).length)
         const masteredWords = Number(source.masteredWords || words.filter((word) => word.status === 'mastered').length)
 
+        const enrichedWords = words.map((word) => {
+            const recommendation = getReviewRecommendation(word)
+            return {
+                ...word,
+                difficult: Boolean(word.difficult),
+                reviewPriority: recommendation.priority,
+                reviewReason: recommendation.reason,
+                algorithmVersion: ALGORITHM_VERSION
+            }
+        })
+
         return {
             source: {
                 ...source,
@@ -230,7 +215,7 @@ class Study {
                 masteredWords,
                 progress: totalWords > 0 ? Math.round((masteredWords / totalWords) * 100) : 0
             },
-            words
+            words: enrichedWords
         }
     }
 
@@ -259,28 +244,8 @@ class Study {
                 [userId, sourceType, sourceId, word.wordKey]
             )
             const existing = existingRows[0] || {}
-            const currentScore = Number(existing.masteryScore || 0)
-            const currentStreak = Number(existing.streakCorrect || 0)
-            const currentCorrectCount = Number(existing.correctCount || 0)
-            const currentWrongCount = Number(existing.wrongCount || 0)
-            const currentInterval = Number(existing.reviewIntervalDays || 0)
-            const nextCorrectCount = currentCorrectCount + (hasResult && isCorrect ? 1 : 0)
-            const nextWrongCount = currentWrongCount + (hasResult && !isCorrect ? 1 : 0)
-            const nextStreak = hasResult ? (isCorrect ? currentStreak + 1 : 0) : currentStreak
-            const nextScore = hasResult
-                ? clampScore(currentScore + (isCorrect ? 20 + (nextStreak >= 2 ? 10 : 0) : -15))
-                : clampScore(Math.max(currentScore, 20))
-            const nextInterval = hasResult ? getNextIntervalDays(currentInterval, isCorrect) : 0
-            const nextStatus = hasResult
-                ? getVocabularyStatus(nextScore, nextCorrectCount, nextWrongCount, nextStreak)
-                : 'learning'
             const now = new Date()
-            const nextReviewAt = hasResult
-                ? nextInterval === 0
-                    ? addMinutes(now, isCorrect ? 10 : 5)
-                    : addDays(now, nextInterval)
-                : addMinutes(now, 10)
-            const difficult = hasResult && !isCorrect ? 1 : Number(nextWrongCount >= 2 && nextScore < 60 ? 1 : 0)
+            const reviewUpdate = calculateReviewUpdate(existing, hasResult ? isCorrect : null, now)
 
             await query(
                 `
@@ -313,20 +278,51 @@ class Study {
                     word.word,
                     word.meaning,
                     word.phonetic,
-                    nextStatus,
-                    nextScore,
-                    nextStreak,
+                    reviewUpdate.status,
+                    reviewUpdate.masteryScore,
+                    reviewUpdate.streakCorrect,
                     hasResult && isCorrect ? 1 : 0,
                     hasResult && !isCorrect ? 1 : 0,
                     hasResult ? (isCorrect ? 1 : 0) : null,
                     hasResult ? now : null,
-                    nextReviewAt,
-                    nextInterval,
-                    difficult,
+                    reviewUpdate.nextReviewAt,
+                    reviewUpdate.reviewIntervalDays,
+                    reviewUpdate.difficult ? 1 : 0,
                     hasResult && isCorrect ? 1 : 0,
                     hasResult && !isCorrect ? 1 : 0
                 ]
             )
+
+            if (hasResult) {
+                await query(
+                    `
+                        INSERT INTO study_vocabulary_review_events
+                            (user_id, source_type, source_id, word_key, word, answer_is_correct,
+                             previous_score, previous_streak, previous_interval_days,
+                             next_score, next_streak, next_interval_days, next_review_at,
+                             review_reason, algorithm_version, reviewed_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    `,
+                    [
+                        userId,
+                        sourceType,
+                        sourceId,
+                        word.wordKey,
+                        word.word,
+                        isCorrect ? 1 : 0,
+                        Number(existing.masteryScore || 0),
+                        Number(existing.streakCorrect || 0),
+                        Number(existing.reviewIntervalDays || 0),
+                        reviewUpdate.masteryScore,
+                        reviewUpdate.streakCorrect,
+                        reviewUpdate.reviewIntervalDays,
+                        reviewUpdate.nextReviewAt,
+                        reviewUpdate.reviewReason,
+                        reviewUpdate.algorithmVersion,
+                        now
+                    ]
+                )
+            }
         }
 
         await this.refreshVocabularySourceStats(userId, sourceType, sourceId)

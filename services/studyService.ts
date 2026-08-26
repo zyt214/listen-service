@@ -10,6 +10,15 @@ function requireWords(words: unknown, message: string) {
     return words
 }
 
+function validateProgressResults(words: any[]) {
+    for (const word of words) {
+        const result = word?.isCorrect ?? word?.is_correct
+        if (result !== undefined && result !== null && typeof result !== 'boolean' && result !== 0 && result !== 1) {
+            throw badRequest('单词答题结果必须是布尔值')
+        }
+    }
+}
+
 function requireSourceType(value: unknown) {
     const sourceType = requireNonEmptyString(value, '词库来源类型不能为空')
     if (!['material', 'textbook'].includes(sourceType)) {
@@ -45,6 +54,7 @@ async function updateVocabularyWordsProgress(userId: number | string, payload: a
     requireSourceType(payload.sourceType || payload.source_type)
     requireNonEmptyString(payload.sourceId || payload.source_id, '词库来源ID不能为空')
     requireWords(payload.words, '学习进度单词不能为空')
+    validateProgressResults(payload.words)
     return Study.updateVocabularyWordsProgress(userId, payload)
 }
 

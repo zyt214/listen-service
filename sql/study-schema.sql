@@ -119,3 +119,27 @@ CREATE TABLE IF NOT EXISTS `study_exam_words` (
   KEY `idx_study_exam_words_exam` (`exam_id`),
   CONSTRAINT `fk_study_exam_words_exam` FOREIGN KEY (`exam_id`) REFERENCES `study_exam_records` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `study_vocabulary_review_events` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` bigint unsigned NOT NULL,
+  `source_type` enum('material','textbook') NOT NULL,
+  `source_id` varchar(191) NOT NULL,
+  `word_key` varchar(191) NOT NULL,
+  `word` varchar(100) NOT NULL,
+  `answer_is_correct` tinyint NOT NULL,
+  `previous_score` int unsigned NOT NULL DEFAULT 0,
+  `previous_streak` int unsigned NOT NULL DEFAULT 0,
+  `previous_interval_days` int unsigned NOT NULL DEFAULT 0,
+  `next_score` int unsigned NOT NULL DEFAULT 0,
+  `next_streak` int unsigned NOT NULL DEFAULT 0,
+  `next_interval_days` int unsigned NOT NULL DEFAULT 0,
+  `next_review_at` datetime NOT NULL,
+  `review_reason` varchar(32) NOT NULL DEFAULT '',
+  `algorithm_version` varchar(64) NOT NULL,
+  `reviewed_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_vocab_review_event_user_time` (`user_id`, `reviewed_at`),
+  KEY `idx_vocab_review_event_word` (`user_id`, `source_type`, `source_id`, `word_key`),
+  CONSTRAINT `fk_vocab_review_event_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

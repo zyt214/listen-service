@@ -115,6 +115,8 @@ async function fetchBuffer(url: string, errorMessage: string) {
 }
 
 async function synthesizeSpeech(payload: any) {
+    const startedAt = Date.now()
+    const withLatency = (result: any) => ({ ...result, latencyMs: Date.now() - startedAt })
     if (!config.integrations.miniMaxApiKey) {
         throw serviceUnavailable('语音合成服务未配置')
     }
@@ -143,14 +145,14 @@ async function synthesizeSpeech(payload: any) {
             storageService.logCosError('历史音频对象 ACL 修正失败', error)
         }
 
-        return {
+        return withLatency({
             audio: existingAsset.url,
             storageKey: existingAsset.storageKey,
             audioAssetId: existingAsset.id,
             cached: true,
             traceId: existingAsset.sourceTraceId || '',
             extraInfo: null
-        }
+        })
     }
 
     try {
@@ -168,14 +170,14 @@ async function synthesizeSpeech(payload: any) {
                 contentType: 'audio/mpeg'
             })
 
-            return {
+            return withLatency({
                 audio: storedUrl,
                 storageKey,
                 audioAssetId: asset?.id || null,
                 cached: true,
                 traceId: '',
                 extraInfo: null
-            }
+            })
         }
     } catch (error) {
         storageService.logCosError('COS 音频缓存检查失败，将继续调用语音合成', error)
@@ -249,14 +251,14 @@ async function synthesizeSpeech(payload: any) {
         sourceTraceId: result.trace_id || ''
     })
 
-    return {
+    return withLatency({
         audio: storedAudio.url,
         storageKey: storedAudio.key,
         audioAssetId: asset?.id || null,
         cached: false,
         traceId: result.trace_id || '',
         extraInfo: result.extra_info || null
-    }
+    })
 }
 
 module.exports = {

@@ -7,7 +7,8 @@
         "start": "node dist/index.js",
         "dev": "tsx watch index.ts",
         "typecheck": "tsc --noEmit",
-        "test": "echo \"Error: no test specified\" && exit 1"
+        "test": "tsx --test test/*.test.ts",
+        "experiment:review": "tsx scripts/run-review-simulation.ts"
     },
     "keywords": [],
     "author": "",
