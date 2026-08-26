@@ -18,5 +18,7 @@ router.post('/:id/words', authRequired, ocrController.createOcrWord)
 router.post('/:id/words/batch', authRequired, ocrController.createOcrWordsBatch)
 router.get('/:id/words', ocrController.listOcrWords)
 router.get('/:id/words/stats', ocrController.getOcrWordStats)
+router.put('/:id/words/:wordId', authRequired, ocrController.updateOcrWord)
+router.delete('/:id/words/:wordId', authRequired, ocrController.deleteOcrWord)
 
 module.exports = router

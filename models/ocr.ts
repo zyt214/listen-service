@@ -247,6 +247,30 @@ class OcrResult {
         }
     }
 
+    static async getOcrWordById(ocrdId, wordId) {
+        const results = await query(
+            `SELECT id, ocrd_id as ocrdId, word, phonetic, meaning, audio_zh, audio_en, create_time as createTime, update_time as updateTime
+             FROM ocr_word WHERE ocrd_id = ? AND id = ? LIMIT 1`,
+            [ocrdId, wordId]
+        )
+        return results[0] || null
+    }
+
+    static async updateOcrWord(ocrdId, wordId, word, phonetic, meaning, audio_zh, audio_en) {
+        const result = await query(
+            `UPDATE ocr_word
+             SET word = ?, phonetic = ?, meaning = ?, audio_zh = ?, audio_en = ?, update_time = CURRENT_TIMESTAMP
+             WHERE ocrd_id = ? AND id = ?`,
+            [word, phonetic, meaning, audio_zh, audio_en, ocrdId, wordId]
+        )
+        return result.affectedRows > 0
+    }
+
+    static async deleteOcrWord(ocrdId, wordId) {
+        const result = await query('DELETE FROM ocr_word WHERE ocrd_id = ? AND id = ?', [ocrdId, wordId])
+        return result.affectedRows > 0
+    }
+
     // 根据 OCR ID 分页获取单词
     static async getOcrWordsByPage(ocrdId, page = 1, pageSize = 10) {
         try {

@@ -133,6 +133,29 @@ async function getOcrWordStats(req, res) {
     }
 }
 
+async function updateOcrWord(req, res) {
+    try {
+        const result = await ocrService.updateOcrWord(req.params.id, req.params.wordId, req.body)
+        sendSuccess(res, {
+            message: 'OCR 单词更新成功',
+            data: result
+        })
+    } catch (error) {
+        console.error('更新 OCR 单词失败:', error)
+        sendError(res, error, '更新 OCR 单词失败')
+    }
+}
+
+async function deleteOcrWord(req, res) {
+    try {
+        await ocrService.deleteOcrWord(req.params.id, req.params.wordId)
+        sendSuccess(res, { message: 'OCR 单词删除成功' })
+    } catch (error) {
+        console.error('删除 OCR 单词失败:', error)
+        sendError(res, error, '删除 OCR 单词失败')
+    }
+}
+
 module.exports = {
     createOcrResult,
     listOcrResults,
@@ -143,5 +166,7 @@ module.exports = {
     createOcrWord,
     createOcrWordsBatch,
     listOcrWords,
-    getOcrWordStats
+    getOcrWordStats,
+    updateOcrWord,
+    deleteOcrWord
 }

@@ -146,6 +146,23 @@ async function getOcrWordStats(ocrId) {
     }
 }
 
+async function updateOcrWord(ocrId, wordId, payload) {
+    await ensureOcrResult(ocrId)
+    requirePresent(wordId, '单词ID不能为空')
+    const word = requireNonEmptyString(payload.word, '单词不能为空')
+    const meaning = requireNonEmptyString(payload.meaning, '中文释义不能为空')
+    const success = await OcrResult.updateOcrWord(ocrId, wordId, word, payload.phonetic || '', meaning, payload.audio_zh || '', payload.audio_en || '')
+    if (!success) throw notFound('OCR 单词不存在')
+    return OcrResult.getOcrWordById(ocrId, wordId)
+}
+
+async function deleteOcrWord(ocrId, wordId) {
+    await ensureOcrResult(ocrId)
+    requirePresent(wordId, '单词ID不能为空')
+    const success = await OcrResult.deleteOcrWord(ocrId, wordId)
+    if (!success) throw notFound('OCR 单词不存在')
+}
+
 module.exports = {
     createOcrResult,
     listOcrResults,
@@ -156,5 +173,7 @@ module.exports = {
     createOcrWord,
     createOcrWordsBatch,
     listOcrWords,
-    getOcrWordStats
+    getOcrWordStats,
+    updateOcrWord,
+    deleteOcrWord
 }
