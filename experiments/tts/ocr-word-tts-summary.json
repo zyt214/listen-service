@@ -1,0 +1,2041 @@
+{
+  "generatedAt": "2026-08-27T09:44:39.354Z",
+  "seed": 20260827,
+  "sourceTable": "ocr_word",
+  "textField": "word",
+  "lang": "en-US",
+  "baseUrl": "http://127.0.0.1:3100",
+  "sampling": "seeded Fisher-Yates shuffle after deterministic id-ordered query",
+  "cachePolicy": "existing audio_assets retained; historical cache hits included",
+  "sampleSize": 100,
+  "repeatCount": 2,
+  "totalRequests": 200,
+  "recordedRequests": 200,
+  "successfulRequests": 200,
+  "failedRequests": 0,
+  "cacheHits": 100,
+  "cacheMisses": 100,
+  "cacheHitRate": 0.5,
+  "firstRequestHitRate": 0,
+  "secondRequestHitRate": 1,
+  "thirdPartyCallCount": 100,
+  "latency": {
+    "averageMs": 769.36,
+    "medianMs": 833,
+    "p95Ms": 1881.5
+  },
+  "firstRequestLatency": {
+    "averageMs": 1285.63,
+    "medianMs": 1088,
+    "p95Ms": 2500.6
+  },
+  "secondRequestLatency": {
+    "averageMs": 253.08,
+    "medianMs": 197,
+    "p95Ms": 408.5
+  },
+  "distinctStorageKeys": 100,
+  "failedRequestDetails": [],
+  "perWord": [
+    {
+      "wordId": 1069,
+      "word": "engineer",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 2324,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 167,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 876,
+      "word": "twelve",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1084,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 197,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1133,
+      "word": "hospitable",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 977,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 165,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1260,
+      "word": "employment",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 915,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 223,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 711,
+      "word": "Secure",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1055,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 270,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1237,
+      "word": "background",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1220,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 185,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1015,
+      "word": "uncle",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 994,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 158,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1812,
+      "word": "allowance",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1002,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 223,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 613,
+      "word": "Slow",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 963,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 187,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1755,
+      "word": "accustomed",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1324,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 163,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1172,
+      "word": "practical",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1036,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 169,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1691,
+      "word": "weight",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 903,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 218,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 890,
+      "word": "fifty",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 958,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 261,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1788,
+      "word": "affluent",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1115,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 169,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1158,
+      "word": "logical",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1272,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 170,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 941,
+      "word": "rib",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1029,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 179,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1675,
+      "word": "together",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 980,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 167,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1042,
+      "word": "neighbour",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 887,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 179,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 854,
+      "word": "choose",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 886,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 206,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1645,
+      "word": "separate",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 855,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 184,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1372,
+      "word": "headmaster",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 931,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 195,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 740,
+      "word": "bye",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 845,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 180,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1633,
+      "word": "recognise",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 924,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 176,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1176,
+      "word": "than",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 955,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 164,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 348,
+      "word": "come",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 846,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 213,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 869,
+      "word": "seven",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 988,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 199,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1058,
+      "word": "driver",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1255,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 161,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 781,
+      "word": "reason",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1316,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 219,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1013,
+      "word": "brother",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 907,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 183,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1184,
+      "word": "self",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 939,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 224,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1076,
+      "word": "player",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1092,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 186,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 695,
+      "word": "Elderly",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1113,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 185,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1758,
+      "word": "acid",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1069,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 186,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1699,
+      "word": "whose",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1094,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 231,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 837,
+      "word": "scientist",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1165,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 272,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 369,
+      "word": "began",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1079,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 319,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1118,
+      "word": "closet",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1416,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 312,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 710,
+      "word": "Stern",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 959,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 207,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 423,
+      "word": "swept",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1545,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 198,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 986,
+      "word": "waist",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1465,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 350,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1039,
+      "word": "queen",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1872,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 380,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 822,
+      "word": "work",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 857,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 179,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1435,
+      "word": "meat",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 885,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 168,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 632,
+      "word": "Early",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1420,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 176,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1487,
+      "word": "cook",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1095,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 172,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1508,
+      "word": "deaner",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1055,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 218,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1079,
+      "word": "police",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 961,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 162,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 893,
+      "word": "eighty",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1010,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 168,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1832,
+      "word": "ancient",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 848,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 161,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 430,
+      "word": "won",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 827,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 163,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1438,
+      "word": "kill",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1110,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 170,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 832,
+      "word": "bet",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 829,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 166,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1660,
+      "word": "succeed",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 992,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 201,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 627,
+      "word": "Poor",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1011,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 157,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 828,
+      "word": "class",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 843,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 175,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1845,
+      "word": "apartment",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1264,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 289,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1804,
+      "word": "alcohol",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 2936,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 168,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1192,
+      "word": "spirited",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 969,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 231,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1837,
+      "word": "annual",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 2443,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 276,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1241,
+      "word": "conduct",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 975,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 176,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 684,
+      "word": "Dull",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 837,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 173,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 611,
+      "word": "Small (",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1026,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 182,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 370,
+      "word": "bought",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1364,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 292,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 343,
+      "word": "are",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 938,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 196,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 769,
+      "word": "past",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1387,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 238,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1139,
+      "word": "industrious",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1323,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 181,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1637,
+      "word": "religion",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1112,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 357,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1657,
+      "word": "stress",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1611,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 1182,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 679,
+      "word": "Needy",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1543,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 350,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1683,
+      "word": "understand",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1229,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 1734,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 875,
+      "word": "eleven",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1664,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 203,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 397,
+      "word": "shall",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 920,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 151,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1001,
+      "word": "stomach",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1255,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 151,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1008,
+      "word": "boy",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 993,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 173,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1628,
+      "word": "pronunciation",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1205,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 219,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1020,
+      "word": "miss",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1377,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 188,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1123,
+      "word": "table",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1216,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 189,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 428,
+      "word": "WOre",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1137,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 403,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1764,
+      "word": "action",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 2495,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 218,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1462,
+      "word": "seventeenth",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1305,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 277,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1243,
+      "word": "control",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1216,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 326,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1688,
+      "word": "various",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1296,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 287,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1684,
+      "word": "until",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 967,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 310,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1196,
+      "word": "strict",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 2062,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 187,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 364,
+      "word": "keep",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 996,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 161,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1760,
+      "word": "acquaint",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1015,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 499,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1704,
+      "word": "written",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 2743,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 272,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 645,
+      "word": "Hard",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 958,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 229,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 415,
+      "word": "said",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1003,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 658,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1032,
+      "word": "cousin",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 4645,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 475,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 825,
+      "word": "problem",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1733,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 225,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1311,
+      "word": "education",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 3169,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 203,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1526,
+      "word": "waiter",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 2196,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 293,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1790,
+      "word": "afterward",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1808,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 287,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1509,
+      "word": "reporter",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1419,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 369,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1347,
+      "word": "system",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1326,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 350,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1231,
+      "word": "breakthrough",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 999,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 190,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1396,
+      "word": "monitor",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1296,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 405,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 788,
+      "word": "remember",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 2607,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 172,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    },
+    {
+      "wordId": 1407,
+      "word": "returned",
+      "requests": [
+        {
+          "repeatIndex": 1,
+          "cached": false,
+          "latencyMs": 1288,
+          "error": ""
+        },
+        {
+          "repeatIndex": 2,
+          "cached": true,
+          "latencyMs": 197,
+          "error": ""
+        }
+      ],
+      "firstCached": false,
+      "secondCached": true
+    }
+  ]
+}

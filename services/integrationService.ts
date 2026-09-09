@@ -2,6 +2,7 @@ const { config } = require('../config/env')
 const { badRequest, serviceUnavailable } = require('../utils/httpError')
 const AudioAsset = require('../models/audioAsset')
 const storageService = require('./storageService')
+const { normalizeOcrLines } = require('./ocrTextNormalizer')
 
 function normalizeBase64Image(base64Image: unknown) {
     if (typeof base64Image !== 'string' || !base64Image.trim()) {
@@ -60,8 +61,9 @@ async function recognizeImage(payload: any) {
         throw serviceUnavailable(message || 'OCR 识别失败')
     }
 
-    const lines = overlayLines.length > 0 ? overlayLines : textLines
-    const text = parsedText || lines.join('\n')
+    const rawLines = overlayLines.length > 0 ? overlayLines : textLines
+    const lines = normalizeOcrLines(rawLines)
+    const text = lines.join('\n')
 
     return {
         text,

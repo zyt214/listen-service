@@ -1,0 +1,91 @@
+sample_id,source_card,condition,image_path,expected_words,capture_note
+c01-clear,card-01,clear,test-images/clear/clear_20260827_104849.jpg,recreational|written|Furious|sudden|heard|appointed|reliable|mirror|patient|ancient,real photo; camera parallel to card
+c01-tilted,card-01,tilted,test-images/tilted/tilted_20260827_111453.jpg,recreational|written|Furious|sudden|heard|appointed|reliable|mirror|patient|ancient,real photo; camera tilted
+c01-blur,card-01,blur,test-images/blur/blur_20260827_113150.jpg,recreational|written|Furious|sudden|heard|appointed|reliable|mirror|patient|ancient,real photo; slight blur
+c02-clear,card-02,clear,test-images/clear/clear_20260827_114729.jpg,whose|thirtieth|aid|boring|activity|Hot|create|temperature|pronunciation|reference,real photo; camera parallel to card
+c02-tilted,card-02,tilted,test-images/tilted/tilted_20260827_114729.jpg,whose|thirtieth|aid|boring|activity|Hot|create|temperature|pronunciation|reference,real photo; camera tilted
+c02-blur,card-02,blur,test-images/blur/blur_20260827_114729.jpg,whose|thirtieth|aid|boring|activity|Hot|create|temperature|pronunciation|reference,real photo; slight blur
+c03-clear,card-03,clear,test-images/clear/clear_20260827_114748.jpg,Narrow|could|decrease|think|started|bit|beancurd|generate|police|Late,real photo; camera parallel to card
+c03-tilted,card-03,tilted,test-images/tilted/tilted_20260827_114748.jpg,Narrow|could|decrease|think|started|bit|beancurd|generate|police|Late,real photo; camera tilted
+c03-blur,card-03,blur,test-images/blur/blur_20260827_114748.jpg,Narrow|could|decrease|think|started|bit|beancurd|generate|police|Late,real photo; slight blur
+c04-clear,card-04,clear,test-images/clear/clear_20260827_114755.jpg,Slow|council|seize|rib|systematic|told|fellow|anyhow|annoy|allow,real photo; camera parallel to card
+c04-tilted,card-04,tilted,test-images/tilted/tilted_20260827_114755.jpg,Slow|council|seize|rib|systematic|told|fellow|anyhow|annoy|allow,real photo; camera tilted
+c04-blur,card-04,blur,test-images/blur/blur_20260827_114755.jpg,Slow|council|seize|rib|systematic|told|fellow|anyhow|annoy|allow,real photo; slight blur
+c05-clear,card-05,clear,test-images/clear/clear_20260827_114803.jpg,inquiring|original|rational|Correct|man|apologize|eye|over|tomorrow|sleep,real photo; camera parallel to card
+c05-tilted,card-05,tilted,test-images/tilted/tilted_20260827_114803.jpg,inquiring|original|rational|Correct|man|apologize|eye|over|tomorrow|sleep,real photo; camera tilted
+c05-blur,card-05,blur,test-images/blur/blur_20260827_114803.jpg,inquiring|original|rational|Correct|man|apologize|eye|over|tomorrow|sleep,real photo; slight blur
+c06-clear,card-06,clear,test-images/clear/clear_20260827_114809.jpg,spoke|Rude|apartment|Slim|truly|achievement|can|allocate|hear|sing,real photo; camera parallel to card
+c06-tilted,card-06,tilted,test-images/tilted/tilted_20260827_114809.jpg,spoke|Rude|apartment|Slim|truly|achievement|can|allocate|hear|sing,real photo; camera tilted
+c06-blur,card-06,blur,test-images/blur/blur_20260827_114809.jpg,spoke|Rude|apartment|Slim|truly|achievement|can|allocate|hear|sing,real photo; slight blur
+c07-clear,card-07,clear,test-images/clear/clear_20260827_114818.jpg,double|are|Weak|studying|lip|Early|conscious|Fresh|swept|newspaper,real photo; camera parallel to card
+c07-tilted,card-07,tilted,test-images/tilted/tilted_20260827_114818.jpg,double|are|Weak|studying|lip|Early|conscious|Fresh|swept|newspaper,real photo; camera tilted
+c07-blur,card-07,blur,test-images/blur/blur_20260827_114818.jpg,double|are|Weak|studying|lip|Early|conscious|Fresh|swept|newspaper,real photo; slight blur
+c08-clear,card-08,clear,test-images/clear/clear_20260827_114822.jpg,Courageous|education|neighbour|vehicles|kidney|allowance|club|fan|Occupied|absent,real photo; camera parallel to card
+c08-tilted,card-08,tilted,test-images/tilted/tilted_20260827_114822.jpg,Courageous|education|neighbour|vehicles|kidney|allowance|club|fan|Occupied|absent,real photo; camera tilted
+c08-blur,card-08,blur,test-images/blur/blur_20260827_114822.jpg,Courageous|education|neighbour|vehicles|kidney|allowance|club|fan|Occupied|absent,real photo; slight blur
+c09-clear,card-09,clear,test-images/clear/clear_20260827_114830.jpg,antique|part|demonstrate|wife|assistant|page|grow|curtain|Exhausted|reason,real photo; camera parallel to card
+c09-tilted,card-09,tilted,test-images/tilted/tilted_20260827_114830.jpg,antique|part|demonstrate|wife|assistant|page|grow|curtain|Exhausted|reason,real photo; camera tilted
+c09-blur,card-09,blur,test-images/blur/blur_20260827_114830.jpg,antique|part|demonstrate|wife|assistant|page|grow|curtain|Exhausted|reason,real photo; slight blur
+c10-clear,card-10,clear,test-images/clear/clear_20260827_114834.jpg,succeed|amongst|soldier|steady|absolute|exam|system|Sharp|just|history,real photo; camera parallel to card
+c10-tilted,card-10,tilted,test-images/tilted/tilted_20260827_114834.jpg,succeed|amongst|soldier|steady|absolute|exam|system|Sharp|just|history,real photo; camera tilted
+c10-blur,card-10,blur,test-images/blur/blur_20260827_114834.jpg,succeed|amongst|soldier|steady|absolute|exam|system|Sharp|just|history,real photo; slight blur
+c11-clear,card-11,clear,test-images/clear/clear_20260827_114843.jpg,recognise|kill|accelerate|ride|amateur|cook|grandparents|schoolbag|strange|got,real photo; camera parallel to card
+c11-tilted,card-11,tilted,test-images/tilted/tilted_20260827_114843.jpg,recognise|kill|accelerate|ride|amateur|cook|grandparents|schoolbag|strange|got,real photo; camera tilted
+c11-blur,card-11,blur,test-images/blur/blur_20260827_114843.jpg,recognise|kill|accelerate|ride|amateur|cook|grandparents|schoolbag|strange|got,real photo; slight blur
+c12-clear,card-12,clear,test-images/clear/clear_20260827_114852.jpg,about|industrious|accommodation|aggressive|nil|life|kit|reasonable|grandma|afterward,real photo; camera parallel to card
+c12-tilted,card-12,tilted,test-images/tilted/tilted_20260827_114852.jpg,about|industrious|accommodation|aggressive|nil|life|kit|reasonable|grandma|afterward,real photo; camera tilted
+c12-blur,card-12,blur,test-images/blur/blur_20260827_114852.jpg,about|industrious|accommodation|aggressive|nil|life|kit|reasonable|grandma|afterward,real photo; slight blur
+c13-clear,card-13,clear,test-images/clear/clear_20260827_114857.jpg,Expensive|excellent|pilot|account|appearance|Calm|undergraduate|sister|teacher|thousand,real photo; camera parallel to card
+c13-tilted,card-13,tilted,test-images/tilted/tilted_20260827_114857.jpg,Expensive|excellent|pilot|account|appearance|Calm|undergraduate|sister|teacher|thousand,real photo; camera tilted
+c13-blur,card-13,blur,test-images/blur/blur_20260827_114857.jpg,Expensive|excellent|pilot|account|appearance|Calm|undergraduate|sister|teacher|thousand,real photo; slight blur
+c14-clear,card-14,clear,test-images/clear/clear_20260827_114901.jpg,behind|foreign|enlarge|prize|adopt|agriculture|instrument|administer|Freezing|record,real photo; camera parallel to card
+c14-tilted,card-14,tilted,test-images/tilted/tilted_20260827_114901.jpg,behind|foreign|enlarge|prize|adopt|agriculture|instrument|administer|Freezing|record,real photo; camera tilted
+c14-blur,card-14,blur,test-images/blur/blur_20260827_114901.jpg,behind|foreign|enlarge|prize|adopt|agriculture|instrument|administer|Freezing|record,real photo; slight blur
+c15-clear,card-15,clear,test-images/clear/clear_20260827_114907.jpg,active|heel|amaze|architect|straightforward|now|principal|pen|applause|speak,real photo; camera parallel to card
+c15-tilted,card-15,tilted,test-images/tilted/tilted_20260827_114907.jpg,active|heel|amaze|architect|straightforward|now|principal|pen|applause|speak,real photo; camera tilted
+c15-blur,card-15,blur,test-images/blur/blur_20260827_114907.jpg,active|heel|amaze|architect|straightforward|now|principal|pen|applause|speak,real photo; slight blur
+c16-clear,card-16,clear,test-images/clear/clear_20260827_114911.jpg,abroad|vacation|Beautiful|drink|table|would|bye|boarder|acid|had,real photo; camera parallel to card
+c16-tilted,card-16,tilted,test-images/tilted/tilted_20260827_114911.jpg,abroad|vacation|Beautiful|drink|table|would|bye|boarder|acid|had,real photo; camera tilted
+c16-blur,card-16,blur,test-images/blur/blur_20260827_114911.jpg,abroad|vacation|Beautiful|drink|table|would|bye|boarder|acid|had,real photo; slight blur
+c17-clear,card-17,clear,test-images/clear/clear_20260827_114916.jpg,fisherman|english|seventeen|ninth|acre|said|eighteenth|album|second|exciting,real photo; camera parallel to card
+c17-tilted,card-17,tilted,test-images/tilted/tilted_20260827_114916.jpg,fisherman|english|seventeen|ninth|acre|said|eighteenth|album|second|exciting,real photo; camera tilted
+c17-blur,card-17,blur,test-images/blur/blur_20260827_114916.jpg,fisherman|english|seventeen|ninth|acre|said|eighteenth|album|second|exciting,real photo; slight blur
+c18-clear,card-18,clear,test-images/clear/clear_20260827_114920.jpg,wit|activities|sauce|independent|Compassionate|course|agency|woman|president|alphabet,real photo; camera parallel to card
+c18-tilted,card-18,tilted,test-images/tilted/tilted_20260827_114920.jpg,wit|activities|sauce|independent|Compassionate|course|agency|woman|president|alphabet,real photo; camera tilted
+c18-blur,card-18,blur,test-images/blur/blur_20260827_114920.jpg,wit|activities|sauce|independent|Compassionate|course|agency|woman|president|alphabet,real photo; slight blur
+c19-clear,card-19,clear,test-images/clear/clear_20260827_114923.jpg,tempered|ate|ambition|affection|behave|practical|strength|evaluation|accomplish|administration,real photo; camera parallel to card
+c19-tilted,card-19,tilted,test-images/tilted/tilted_20260827_114923.jpg,tempered|ate|ambition|affection|behave|practical|strength|evaluation|accomplish|administration,real photo; camera tilted
+c19-blur,card-19,blur,test-images/blur/blur_20260827_114923.jpg,tempered|ate|ambition|affection|behave|practical|strength|evaluation|accomplish|administration,real photo; slight blur
+c20-clear,card-20,clear,test-images/clear/clear_20260827_114927.jpg,ambassador|adventure|alcohol|pass|which|breakthrough|advertise|therefore|find|anniversary,real photo; camera parallel to card
+c20-tilted,card-20,tilted,test-images/tilted/tilted_20260827_114927.jpg,ambassador|adventure|alcohol|pass|which|breakthrough|advertise|therefore|find|anniversary,real photo; camera tilted
+c20-blur,card-20,blur,test-images/blur/blur_20260827_114927.jpg,ambassador|adventure|alcohol|pass|which|breakthrough|advertise|therefore|find|anniversary,real photo; slight blur
+c21-clear,card-21,clear,test-images/clear/clear_20260827_114930.jpg,Available|airline|hospitable|sharpener|boat|were|professor|Funny|eighty|took,real photo; camera parallel to card
+c21-tilted,card-21,tilted,test-images/tilted/tilted_20260827_114930.jpg,Available|airline|hospitable|sharpener|boat|were|professor|Funny|eighty|took,real photo; camera tilted
+c21-blur,card-21,blur,test-images/blur/blur_20260827_114930.jpg,Available|airline|hospitable|sharpener|boat|were|professor|Funny|eighty|took,real photo; slight blur
+c22-clear,card-22,clear,test-images/clear/clear_20260827_114934.jpg,bought|technology|surely|applaud|extracurricular|major|student|refresher|separate|persevering,real photo; camera parallel to card
+c22-tilted,card-22,tilted,test-images/tilted/tilted_20260827_114934.jpg,bought|technology|surely|applaud|extracurricular|major|student|refresher|separate|persevering,real photo; camera tilted
+c22-blur,card-22,blur,test-images/blur/blur_20260827_114934.jpg,bought|technology|surely|applaud|extracurricular|major|student|refresher|separate|persevering,real photo; slight blur
+c23-clear,card-23,clear,test-images/clear/clear_20260827_114937.jpg,shoulder|Fearful|Difficult|things|authorized|party|apology|accountant|recommend|examination,real photo; camera parallel to card
+c23-tilted,card-23,tilted,test-images/tilted/tilted_20260827_114937.jpg,shoulder|Fearful|Difficult|things|authorized|party|apology|accountant|recommend|examination,real photo; camera tilted
+c23-blur,card-23,blur,test-images/blur/blur_20260827_114937.jpg,shoulder|Fearful|Difficult|things|authorized|party|apology|accountant|recommend|examination,real photo; slight blur
+c24-clear,card-24,clear,test-images/clear/clear_20260827_115005.jpg,background|yesterday|objective|women|profession|Polite|acceptance|term|stomach|Deceptive,real photo; camera parallel to card
+c24-tilted,card-24,tilted,test-images/tilted/tilted_20260827_115005.jpg,background|yesterday|objective|women|profession|Polite|acceptance|term|stomach|Deceptive,real photo; camera tilted
+c24-blur,card-24,blur,test-images/blur/blur_20260827_115005.jpg,background|yesterday|objective|women|profession|Polite|acceptance|term|stomach|Deceptive,real photo; slight blur
+c25-clear,card-25,clear,test-images/clear/clear_20260827_115009.jpg,chest|agent|businessman|acquaintance|how|ability|listen|employment|classmate|join,real photo; camera parallel to card
+c25-tilted,card-25,tilted,test-images/tilted/tilted_20260827_115009.jpg,chest|agent|businessman|acquaintance|how|ability|listen|employment|classmate|join,real photo; camera tilted
+c25-blur,card-25,blur,test-images/blur/blur_20260827_115009.jpg,chest|agent|businessman|acquaintance|how|ability|listen|employment|classmate|join,real photo; slight blur
+c26-clear,card-26,clear,test-images/clear/clear_20260827_115012.jpg,accordingly|programme|working|humble|front|Busy|league|aluminium|preparation|than,real photo; camera parallel to card
+c26-tilted,card-26,tilted,test-images/tilted/tilted_20260827_115012.jpg,accordingly|programme|working|humble|front|Busy|league|aluminium|preparation|than,real photo; camera tilted
+c26-blur,card-26,blur,test-images/blur/blur_20260827_115012.jpg,accordingly|programme|working|humble|front|Busy|league|aluminium|preparation|than,real photo; slight blur
+c27-clear,card-27,clear,test-images/clear/clear_20260827_115159.jpg,alongside|adequate|associate|intelligence|ambulance|grain|accountable|cheek|Refreshed|ingenious,real photo; camera parallel to card
+c27-tilted,card-27,tilted,test-images/tilted/tilted_20260827_115159.jpg,alongside|adequate|associate|intelligence|ambulance|grain|accountable|cheek|Refreshed|ingenious,real photo; camera tilted
+c27-blur,card-27,blur,test-images/blur/blur_20260827_115159.jpg,alongside|adequate|associate|intelligence|ambulance|grain|accountable|cheek|Refreshed|ingenious,real photo; slight blur
+c28-clear,card-28,clear,test-images/clear/clear_20260827_115342.jpg,accompany|neck|business|knowledgeable|tuesday|achievements|father|worker|Hard|proposed,real photo; camera parallel to card
+c28-tilted,card-28,tilted,test-images/tilted/tilted_20260827_115342.jpg,accompany|neck|business|knowledgeable|tuesday|achievements|father|worker|Hard|proposed,real photo; camera tilted
+c28-blur,card-28,blur,test-images/blur/blur_20260827_115342.jpg,accompany|neck|business|knowledgeable|tuesday|achievements|father|worker|Hard|proposed,real photo; slight blur
+c29-clear,card-29,clear,test-images/clear/clear_20260827_115351.jpg,ninety|Quiet|straight|book|four|responsible|Intelligent|meet|too|writer,real photo; camera parallel to card
+c29-tilted,card-29,tilted,test-images/tilted/tilted_20260827_115351.jpg,ninety|Quiet|straight|book|four|responsible|Intelligent|meet|too|writer,real photo; camera tilted
+c29-blur,card-29,blur,test-images/blur/blur_20260827_115351.jpg,ninety|Quiet|straight|book|four|responsible|Intelligent|meet|too|writer,real photo; slight blur
+c30-clear,card-30,clear,test-images/clear/clear_20260827_115359.jpg,problem|research|according|tongue|chairman|lung|supervisor|policeman|miss|addict,real photo; camera parallel to card
+c30-tilted,card-30,tilted,test-images/tilted/tilted_20260827_115359.jpg,problem|research|according|tongue|chairman|lung|supervisor|policeman|miss|addict,real photo; camera tilted
+c30-blur,card-30,blur,test-images/blur/blur_20260827_115359.jpg,problem|research|according|tongue|chairman|lung|supervisor|policeman|miss|addict,real photo; slight blur

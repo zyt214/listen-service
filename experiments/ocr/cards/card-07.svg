@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 794 1123">
+  <rect width="794" height="1123" fill="#ffffff"/>
+  <rect x="54" y="54" width="686" height="1015" rx="8" fill="none" stroke="#111827" stroke-width="2"/>
+  <text x="397" y="125" text-anchor="middle" class="title">English Word Card 07</text>
+  <text x="397" y="170" text-anchor="middle" class="subtitle">Please keep the entire card in the photo</text>
+  <line x1="112" y1="215" x2="682" y2="215" class="header-rule"/>
+  <text x="148" y="305" class="word">double</text><line x1="145" y1="329" x2="646" y2="329" class="rule"/>
+<text x="148" y="373" class="word">are</text><line x1="145" y1="397" x2="646" y2="397" class="rule"/>
+<text x="148" y="441" class="word">Weak</text><line x1="145" y1="465" x2="646" y2="465" class="rule"/>
+<text x="148" y="509" class="word">studying</text><line x1="145" y1="533" x2="646" y2="533" class="rule"/>
+<text x="148" y="577" class="word">lip</text><line x1="145" y1="601" x2="646" y2="601" class="rule"/>
+<text x="148" y="645" class="word">Early</text><line x1="145" y1="669" x2="646" y2="669" class="rule"/>
+<text x="148" y="713" class="word">conscious</text><line x1="145" y1="737" x2="646" y2="737" class="rule"/>
+<text x="148" y="781" class="word">Fresh</text><line x1="145" y1="805" x2="646" y2="805" class="rule"/>
+<text x="148" y="849" class="word">swept</text><line x1="145" y1="873" x2="646" y2="873" class="rule"/>
+<text x="148" y="917" class="word">newspaper</text><line x1="145" y1="941" x2="646" y2="941" class="rule"/>
+  <text x="397" y="1035" text-anchor="middle" class="footer">OCR benchmark · card 07</text>
+  <style>
+    .title { font-family: Arial, sans-serif; font-size: 30px; font-weight: 700; fill: #111827; }
+    .subtitle { font-family: Arial, sans-serif; font-size: 14px; fill: #6b7280; }
+    .word { font-family: Arial, sans-serif; font-size: 31px; font-weight: 600; fill: #111827; }
+    .rule { stroke: #e5e7eb; stroke-width: 1; }
+    .header-rule { stroke: #111827; stroke-width: 2; }
+    .footer { font-family: Arial, sans-serif; font-size: 12px; fill: #9ca3af; }
+  </style>
+</svg>

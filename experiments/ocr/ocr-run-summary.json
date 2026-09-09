@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-08-27T08:13:22.192Z",
+  "finishedAt": "2026-08-27T08:13:22.193Z",
+  "api": "https://api.ocr.space/parse/image",
+  "samples": 90,
+  "conditions": {
+    "clear": 30,
+    "tilted": 30,
+    "blur": 30
+  },
+  "newlyCollected": 0,
+  "reusedExisting": 90,
+  "imagePreprocessing": "temporary JPEG resize max 1600px, quality 60; original files unchanged",
+  "annotation": "controlled printed-card truth; human visual spot-check required"
+}
